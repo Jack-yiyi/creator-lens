@@ -1,0 +1,69 @@
+<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>CreatorLens</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#103735;font:16px/1.65 system-ui;margin:0 auto;width:min(92%,1040px);padding:24px 0}header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font-weight:750;font-size:21px}section{margin:20px 0;background:#0b3836;color:white;border-radius:18px;padding:28px}h1{font: bold clamp(27px,5vw,48px) Georgia,serif;margin:0 0 12px}strong{color:#ffcf79}button,input,details{border:1px solid #d8e0d8;border-radius:10px;padding:13px;background:white;color:inherit;font:inherit}input{width:100%;min-width:100px}button,summary{cursor:pointer}button:hover,button:focus{border-color:#00816f}header button{font-size:14px;padding:6px 14px}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}article button{text-align:left}small{display:block;color:#007566;font-weight:600}details{margin:9px 0;overflow-wrap:anywhere}summary{font-weight:600}p{border-top:1px solid #eee;padding:12px;white-space:pre-wrap}p:target,.active{background:#fff1cc}nav{margin:18px 0}nav button{white-space:nowrap}output{white-space:nowrap}
+
+aside{margin:18px 0;padding:18px 22px;background:#e2eee8;border-radius:14px}
+aside a{color:#005b53;font-weight:650}aside div{margin:8px 0}
+section div{margin-top:12px;max-width:48em;color:#ceeee5}
+footer{font-size:14px;margin-top:24px}footer a{color:#006859}
+</style>
+<header>◉ CreatorLens<button id="lang"></button></header>
+<section><h1></h1><strong></strong><div id="intro"></div></section>
+<aside><small></small><div></div><a></a></aside><article></article><nav><input type="search"><button id="gaps"></button><output></output></nav><main></main>
+<footer><a href="https://github.com/Jack-yiyi/creator-lens">GitHub ↗ Jack-yiyi/creator-lens</a></footer><script>
+const [rows,cards,initial]=[[{"id": "E0001", "title": "01.md", "url": "", "segments": 2, "status": "已收录", "first": "00:05", "last": "01:27", "sha256": "44bb797ec52aa4be09d6f603bea91a185823aba2cb2f23c4de81e82077233c44", "cues": [["00:05", "00:18", "主持人说，先看出炉后的切面，再讲为什么要调整醒发时间。"], ["01:15", "01:27", "嘉宾说，温度一变，同样的时间未必能得到相同结果。"]]}, {"id": "E0002", "title": "02.srt", "url": "", "segments": 2, "status": "已收录", "first": "00:00:13,000", "last": "00:01:22,000", "sha256": "92e27ea3edbb9b797db88b44a1ebb8563de2cbf78dd87e85fd414bbd65116dde", "cues": [["00:00:13,000", "00:00:22,000", "主持人说，先看两张成片的区别，再回到现场解释布光。"], ["00:01:10,000", "00:01:22,000", "如果只改变灯的方向，其他设置都不动，阴影会怎么变？"]]}, {"id": "E0003", "title": "03.vtt", "url": "", "segments": 2, "status": "已收录", "first": "00:08.000", "last": "00:39.000", "sha256": "809c8c3ca65fcb1e3bde3a63004f576f477ea3ff019c69854f9aebd28932edcc", "cues": [["00:08.000", "00:18.000", "主持人说，今天先讲操作条件和防护，再展示结果。"], ["00:30.000", "00:39.000", "嘉宾说，我发现大家会跳过开头，所以演示时我会再提醒一次。"]]}, {"id": "E0004", "title": "04.md", "url": "", "segments": 0, "status": "未识别带时间段的正文", "cues": []}], [{"id": "E0002", "start": "00:00:13,000", "zh": "摄影 · 先展示两张成片的区别，再解释布光。观众先知道要看什么。", "en": "Photography · Compare two finished shots before explaining the lighting. Viewers know what to look for."}, {"id": "E0001", "start": "01:15", "zh": "烘焙 · 嘉宾补充温度这个变量。相同时间不一定得到相同效果。", "en": "Baking · The guest adds a variable. Identical proofing times may produce different results at different temperatures."}, {"id": "E0003", "start": "00:08.000", "zh": "工具 · 反例。涉及防护时，先交代限制，再演示结果。", "en": "Tools · A counterexample. Explain safety constraints before showing the result."}], "zh"];
+let en=location.hash==='#en'||(location.hash!=='#zh'&&navigator.language.startsWith('en')), gaps=false;
+const $=s=>document.querySelector(s), tr=(cn,us)=>en?us:cn;
+function add(parent,tag,text){
+ const el=document.createElement(tag); el.textContent=text; parent.append(el);return el;
+}
+function list(target){
+ const main=$('main'), q=$('input').value.toLowerCase();main.replaceChildren();
+ let total=0;
+ for(const row of rows){
+  const cues=row.cues;
+  if(gaps&&cues.length)continue;
+  if(q&&![row.id,row.title].some(x=>x.toLowerCase().includes(q))&&!cues.some(c=>c.join(' ').toLowerCase().includes(q)))continue;
+  total++;
+  const d=add(main,'details','');
+  const status=cues.length?cues.length+tr(' 段',' cues'):en?(row.status.startsWith('重复')?'Duplicate '+row.status.slice(3):'No usable cues'):row.status;
+  add(d,'summary',row.id+' · '+row.title+' — '+status);
+  function fill(){
+   if(d.childElementCount>1)return;
+   for(const [start,end,text] of cues){
+    const p=add(d,'p','');add(p,'small',start+' – '+end);p.append(text);
+    if((target?.id===row.id&&target.start===start)||(q&&text.toLowerCase().includes(q)))p.className='active';
+   }
+  }
+  d.ontoggle=()=>{if(d.open)fill()};
+  if(target?.id===row.id){fill();d.open=true}
+ }
+ $('output').textContent=total+' / '+rows.length;
+ if(target)$('.active')?.scrollIntoView({block:'center'});
+}
+function paint(){
+ $('#intro').textContent=tr('虚构教学频道 · 点击下方任一导读，核对原始字幕。页面不会上传你的资料。','Fictional tutorial channel · Select a note to check its source. Original cues remain in Chinese.');
+ $('aside small').textContent=tr('跨集观察　/　开场顺序','Across episodes  /  Opening sequence');
+ $('aside div').textContent=tr('摄影和烘焙都先让观众看结果，再讲条件。工具演示却先讲防护。试试搜索“先”，看三位讲述者分别把什么放在开头。','Photography and baking open with the result. The tool demo starts with a safety constraint. Search for 先 (“first”) to compare the three openings.');
+ $('aside a').href='https://github.com/Jack-yiyi/creator-lens'+(en?'/blob/main/README_EN.md#install-the-skill':'#安装技能');
+ $('aside a').textContent=tr('用自己的字幕试试 →','Try your own transcripts →');
+ document.documentElement.lang=en?'en':'zh-CN';
+ $('#lang').textContent=tr('English','中文');
+ $('h1').textContent=cards.length?tr('从这里开始看','Where to start'):tr('字幕证据库','Transcript explorer');
+ $('strong').textContent=rows.filter(r=>r.cues.length).length+tr(' 份可读　 /　',' readable　 /　')+rows.reduce((a,r)=>a+r.cues.length,0)+tr(' 段字幕　 /　',' cues　 /　')+cards.length+tr(' 条导读',' notes');
+ $('article').replaceChildren();
+ for(const c of cards){
+  const b=add($('article'),'button','');add(b,'small',c.id+' ↗ '+c.start);b.append(en?c.en:c.zh);
+  b.onclick=()=>{gaps=false;$('input').value='';paint();list(c)};
+ }
+ $('input').placeholder=tr('搜索字幕、文件名或编号','Search text, filename or ID');
+ $('input').setAttribute('aria-label',$('input').placeholder);
+ $('#gaps').textContent=gaps?tr('查看全部','Show all'):tr('缺稿与重复','Gaps & duplicates');
+ list();
+}
+$('#lang').onclick=()=>{en=!en;paint()};
+$('#gaps').onclick=()=>{gaps=!gaps;paint()};
+$('input').oninput=()=>list();paint();
+</script></html>
