@@ -2,7 +2,7 @@
 
 **关注了一个有几百条视频的博主，先看哪三条？** 从可用字幕出发，研究他反复讲什么、如何选题、如何表达，给出能回到原文的导读。
 
-[看一份两分钟示范报告](examples/report.md) · [查看分析规则](skills/creator-lens/SKILL.md)
+[读真实样本的跨集观察](examples/interview-study.md) · [看一份两分钟示范报告](examples/report.md) · [查看分析规则](skills/creator-lens/SKILL.md)
 
 ## 两种入口
 
@@ -38,4 +38,4 @@ python3 skills/creator-lens/scripts/prepare.py "https://space.bilibili.com/替�
 
 - 支持 UTF-8 SRT、VTT 和每段一行的 Markdown，见 examples/text。默认将一个文件视为一集，仅完全相同的时码与正文自动去重。
 - 选题频率不能说明观众喜好。字幕不能证明画面风格。访谈嘉宾的发言不应自动算作主持人观点。
-- 仓库仅包含虚构样例。不要公开他人完整字幕或私人资料。
+- 字幕样例均为虚构，另附一份历史研究的汇总导读。不要公开他人完整字幕或私人资料。
