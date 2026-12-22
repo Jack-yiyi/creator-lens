@@ -9,6 +9,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 class PrepareTest(unittest.TestCase):
+    def test_long_minutes(self):
+        import runpy
+        parse = runpy.run_path(str(ROOT/'skills/creator-lens/scripts/prepare.py'))['segments']
+        self.assertEqual(list(parse('**99:58–100:15** 跨界\n**104:00–104:05** 结束')),
+                         [['99:58','100:15','跨界'],['104:00','104:05','结束']])
+
     def test_coverage_and_reuse(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = shutil.copytree(ROOT/'examples/text', Path(tmp)/'source')

@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
-CLOCK = r'(?:\d+:)?\d{1,2}:\d{2}(?:[.,]\d+)?'
+CLOCK = r'(?:\d+:)?\d+:\d{2}(?:[.,]\d+)?'
 STAMP = re.compile(r'^\s*(?:[-*] )?(?:\*\*|\[)?('+CLOCK+r')\s*(?:-->|–|—|-)\s*('+CLOCK+r')(?:\*\*|\])?\s*(.*)$')
 FORMATS = {'.srt', '.md', '.vtt'}
 MARKERS = ['为什么','怎么','如何','如果','但是','比如','举个例子','结果','首先','最后','我发现','?','？','why ','how ','but ','for example']

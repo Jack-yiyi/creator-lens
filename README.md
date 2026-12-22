@@ -4,6 +4,12 @@
 
 [读真实样本的跨集观察](examples/interview-study.md) · [看一份两分钟示范报告](examples/report.md) · [查看分析规则](skills/creator-lens/SKILL.md)
 
+## 172 份字幕的本地试跑
+
+[下载后打开四页图文摘要](examples/field-notes.html) · [方法与观察](examples/interview-study.md)
+
+历史目录 176 条，4 条缺稿。用本地脚本重读其余 172 份 Markdown，修复超过 99 分钟的时码后，9,143 段字幕与旧研究档案的正文及起止时间一致。跨集解读复用了既有研究，AI 辅助归纳。仓库不提供这批原始材料或私人全文报告生成器。
+
 ## 两种入口
 
 **有能执行 Python 的 AI 助手**　下载仓库并在助手中打开，发下面这句话。也可以将整个 skills/creator-lens 目录放入兼容助手的个人技能目录后重新加载。
