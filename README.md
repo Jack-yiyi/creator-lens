@@ -6,6 +6,8 @@
 
 `AI Agent Skill`　`Python 3.9+`　`本地文件优先`　`早期预览`
 
+**[真实研究 01 · 生意观察志 ↗](https://jack-yiyi.github.io/business-fieldnotes/#zh)**　我们研究了 172 份作品。按经营问题找案例，按时码回到原片。研究沿用已有笔记并经编辑整理，区别于下方虚构样例。
+
 [![真实示例界面，点击导读卡可以定位原话](docs/zh.png)](https://jack-yiyi.github.io/creator-lens/#zh)
 
 ## 先看效果

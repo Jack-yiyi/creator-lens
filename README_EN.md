@@ -6,6 +6,8 @@
 
 `AI agent skill`　`Python 3.9+`　`Local files first`　`Early preview`
 
+**[Field study 01 · Business Fieldnotes ↗](https://jack-yiyi.github.io/business-fieldnotes/#en)**　Explore 172 works by business question and check the original timestamps. This curated study reuses prior notes. The tutorial below uses fictional data.
+
 [![A reading guide with three recommendations linked to their source passages](docs/en.png)](https://jack-yiyi.github.io/creator-lens/#en)
 
 ## Try the result first
