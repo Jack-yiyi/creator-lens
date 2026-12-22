@@ -1,47 +1,90 @@
 # CreatorLens · 创作者研究室
 
-**关注了一个有几百条视频的博主，先看哪三条？** 从可用字幕出发，研究他反复讲什么、如何选题、如何表达，给出能回到原文的导读。
+**中文**　/　[English](README_EN.md)　　·　　[试用包 ↓](https://github.com/Jack-yiyi/creator-lens/archive/refs/heads/main.zip)　　·　　[安装技能](#安装技能)　　·　　[研究实例](examples/interview-study.md)
 
-[读真实样本的跨集观察](examples/interview-study.md) · [看一份两分钟示范报告](examples/report.md) · [查看分析规则](skills/creator-lens/SKILL.md)
+**一个博主有几百条视频，先看哪三条？** 把带时间码的字幕交给 AI 助手，得到一份有观看顺序、推荐理由和原文定位的导读。
 
-## 172 份字幕的本地试跑
+`AI Agent Skill`　`Python 3.9+`　`本地文件优先`　`早期预览`
 
-[下载后打开四页图文摘要](examples/field-notes.html) · [方法与观察](examples/interview-study.md)
+![真实示例界面，点击导读卡可以定位原话](docs/zh.png)
 
-历史目录 176 条，4 条缺稿。用本地脚本重读其余 172 份 Markdown，修复超过 99 分钟的时码后，9,143 段字幕与旧研究档案的正文及起止时间一致。跨集解读复用了既有研究，AI 辅助归纳。仓库不提供这批原始材料或私人全文报告生成器。
+## 先看效果
 
-## 两种入口
+[下载并解压项目](https://github.com/Jack-yiyi/creator-lens/archive/refs/heads/main.zip)，双击 **examples/demo.html**。点摄影卡片跳到第 13 秒，切换 English，再点“缺稿与重复”查看只有标题的作品。无需安装、联网或 API Key。示例使用虚构字幕和预写导读，原字幕保持中文。
 
-**有能执行 Python 的 AI 助手**　下载仓库并在助手中打开，发下面这句话。也可以将整个 skills/creator-lens 目录放入兼容助手的个人技能目录后重新加载。
+[查看文字版示例](examples/report.md) · [查看示例导读数据](examples/notes.json) · [查看技能规则](skills/creator-lens/SKILL.md)
 
-> 请按 skills/creator-lens/SKILL.md 分析 examples/text 中的所有可用作品。我想先了解他讲什么、选题和表达有什么规律、哪些例外值得留意。给我三集观看清单，附时码，结果写入独立的私人目录。
+## 第一次用 AI，复制这段话
 
-换成自己的字幕文件夹或明确的 B站空间、YouTube 频道地址即可换研究对象。只给昵称时，需要助手有搜索能力且能确认账号。已安装技能后可以直接说“用 $creator-lens 分析这个博主”。
+在 Codex 桌面端打开解压后的项目文件夹，新建聊天并发送以下内容。首次试跑无需安装技能。助手需要能读写本地文件并执行 Python。
 
-**只有浏览器**　下载后双击 index.html，使用三个虚构示例或选择本机文本，跨集找证据、标注说话人、导出笔记。页面离线运行，刷新前请导出。浏览器版是人工研究工具，语义总结由上面的 AI 助手完成。
-
-## 本地运行
-
-Python 3.9+，本地整理无需第三方库。从仓库根目录运行，输出路径需不存在。
-
-```sh
-python3 skills/creator-lens/scripts/prepare.py examples/text ../creator-study-demo
+```text
+请按 skills/creator-lens/SKILL.md 分析 examples/text。
+只使用本地示例，不联网。告诉我哪几集先展示结果，哪一集是反例。
+推荐三集并附真实时间码，写出双语 notes.json。
+在仓库外的私人新目录生成 report.md 和 report.html，返回文件链接。
 ```
 
-得到 overview.md、index.json 和 evidence.jsonl。前三份示例可读，第四份刻意缺稿。脚本只准备材料，AI 按技能指令生成 report.md。不要将私人研究结果提交到公共仓库。使用云端 AI 会将提供给它的内容交给对应服务处理，并可能产生费用。
+**成功标志**　4 份文件中有 3 份可读、6 段字幕、1 份缺稿。点击推荐应跳到原文。AI 的用词可以不同。脚本负责整理与渲染，阅读和归纳由你的 AI 助手完成，可能消耗模型额度。
 
-## 在线入口 · 实验性
+## 安装技能
 
-另需自行安装 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 并加入 PATH。只对你有权处理且平台允许访问的内容使用。
+想在其他项目中使用，在解压后的仓库根目录执行以下命令。只复制技能目录，目标存在时停止。参考 [Codex 技能说明](https://developers.openai.com/codex/skills/)。
+
+**macOS / Linux**
 
 ```sh
-python3 skills/creator-lens/scripts/prepare.py "https://space.bilibili.com/替换为UID/video" ../creator-pilot --limit 3
+dest="$HOME/.agents/skills/creator-lens"
+mkdir -p "$HOME/.agents/skills" && mkdir "$dest" && cp -R skills/creator-lens/. "$dest/"
 ```
 
-只请求目录与现成字幕，不保存音视频。默认先尝试中英文，选择第一条可解析的 VTT 或 SRT 轨，可用 --lang 指定语言。移除 --limit 可尝试平台本次列出的全部条目。网络获取未做真实频道端到端验证。权限、接口变化、语言、分P和平台栏目会影响结果，缺稿请改用本地文本。本版没有登录、语音转写和自动同步功能。
+**Windows PowerShell**（未在 Windows 实机验证）
 
-## 研究边界
+```powershell
+$dest = Join-Path $HOME '.agents/skills/creator-lens'
+if (Test-Path $dest) { throw 'CreatorLens already exists' }
+New-Item -ItemType Directory -Path $dest -Force | Out-Null
+Copy-Item -Path './skills/creator-lens/*' -Destination $dest -Recurse
+```
 
-- 支持 UTF-8 SRT、VTT 和每段一行的 Markdown，见 examples/text。默认将一个文件视为一集，仅完全相同的时码与正文自动去重。
-- 选题频率不能说明观众喜好。字幕不能证明画面风格。访谈嘉宾的发言不应自动算作主持人观点。
-- 字幕样例均为虚构，另附一份历史研究的汇总导读。不要公开他人完整字幕或私人资料。
+在 Codex 新聊天输入 `$creator-lens` 检查能否找到技能。找不到时检查个人技能目录中是否直接包含 creator-lens/SKILL.md，必要时重启 Codex。当前提供的是技能包，未附独立插件。
+
+### 换成自己的素材
+
+```text
+$creator-lens 分析我指定的字幕文件夹「替换为实际路径」。
+先列出覆盖和缺失，抽查三集，估算全量阅读成本。
+重点比较选题、开场和例外。区分主持人与嘉宾，给我可回查的 HTML 导读。
+```
+
+## 只用命令行
+
+从项目根目录运行。Windows 可将 python3 换成 py -3。输出目录必须是新目录。
+
+```sh
+python3 skills/creator-lens/scripts/prepare.py examples/text ../lens-demo
+python3 skills/creator-lens/scripts/render.py ../lens-demo --notes examples/notes.json --lang zh
+```
+
+打开 `../lens-demo/report.html`。换自己的 UTF-8 Markdown、SRT 或 VTT 时，将 examples/text 替换为字幕目录，**去掉 --notes examples/notes.json**，即可生成全文检索页。要加入导读，按[数据格式](examples/notes.json)提供自己的 JSON，起点必须与 evidence.jsonl 完全一致。程序会拒绝不存在的时间码和覆盖已有报告。
+
+## 能力边界
+
+| 入口 | 可以做什么 | 限制 |
+|---|---|---|
+| AI Skill | 让助手分批阅读、比较观点、写导读 | 依赖助手权限与上下文，尚未验证全自动续跑 |
+| 本地脚本 | 整理字幕、去重、检索、生成双语网页 | 不调用模型，不会自己推断观点 |
+| 根目录 index.html | 离线手动标注和导出笔记 | 旧版中文工具，与双语报告分开 |
+| B 站 / YouTube | 实验性目录与现成字幕获取 | 未完成真实频道端到端验证，无登录和语音转写 |
+
+在线试验需另装 [yt-dlp](https://github.com/yt-dlp/yt-dlp)，仅处理允许访问和使用的内容。先试三条，不保存音视频。
+
+```sh
+python3 skills/creator-lens/scripts/prepare.py "https://space.bilibili.com/替换为UID/video" ../lens-pilot --limit 3
+```
+
+**隐私**　HTML 内含可查字幕全文。将输出留在私人目录，使用云端助手前确认可分享的范围。文字不能证明画面、语气或受众反应。
+
+**真实试跑**　176 条目录中 172 份字幕可用，9,143 段与旧研究档案一致。跨集结论复用已有研究，仓库仅提供[汇总观察](examples/interview-study.md)和[四页中文摘要](examples/field-notes.html)。通用报告不包含定制行业地图。
+
+[反馈问题](https://github.com/Jack-yiyi/creator-lens/issues)时请附操作系统、Python 版本和脱敏报错，勿附私人字幕或凭据。

@@ -1,0 +1,59 @@
+<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>CreatorLens</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#103735;font:16px/1.65 system-ui;margin:0 auto;width:min(92%,1040px);padding:24px 0}header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font-weight:750;font-size:21px}section{margin:20px 0;background:#0b3836;color:white;border-radius:18px;padding:28px}h1{font: bold clamp(27px,5vw,48px) Georgia,serif;margin:0 0 12px}strong{color:#ffcf79}button,input,details{border:1px solid #d8e0d8;border-radius:10px;padding:13px;background:white;color:inherit;font:inherit}input{width:100%;min-width:100px}button,summary{cursor:pointer}button:hover,button:focus{border-color:#00816f}header button{font-size:14px;padding:6px 14px}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}article button{text-align:left}small{display:block;color:#007566;font-weight:600}details{margin:9px 0;overflow-wrap:anywhere}summary{font-weight:600}p{border-top:1px solid #eee;padding:12px;white-space:pre-wrap}p:target,.active{background:#fff1cc}nav{margin:18px 0}nav button{white-space:nowrap}output{white-space:nowrap}
+</style>
+<header>◉ CreatorLens<button id="lang"></button></header>
+<section><h1></h1><strong></strong></section>
+<article></article><nav><input type="search"><button id="gaps"></button><output></output></nav><main></main>
+<script>
+const [rows,cards,initial]=@@DATA@@;
+let en=initial==='en', gaps=false;
+const $=s=>document.querySelector(s), tr=(cn,us)=>en?us:cn;
+function add(parent,tag,text){
+ const el=document.createElement(tag); el.textContent=text; parent.append(el);return el;
+}
+function list(target){
+ const main=$('main'), q=$('input').value.toLowerCase();main.replaceChildren();
+ let total=0;
+ for(const row of rows){
+  const cues=row.cues;
+  if(gaps&&cues.length)continue;
+  if(q&&![row.id,row.title].some(x=>x.toLowerCase().includes(q))&&!cues.some(c=>c.join(' ').toLowerCase().includes(q)))continue;
+  total++;
+  const d=add(main,'details','');
+  const status=cues.length?cues.length+tr(' 段',' cues'):en?(row.status.startsWith('重复')?'Duplicate '+row.status.slice(3):'No usable cues'):row.status;
+  add(d,'summary',row.id+' · '+row.title+' — '+status);
+  function fill(){
+   if(d.childElementCount>1)return;
+   for(const [start,end,text] of cues){
+    const p=add(d,'p','');add(p,'small',start+' – '+end);p.append(text);
+    if((target?.id===row.id&&target.start===start)||(q&&text.toLowerCase().includes(q)))p.className='active';
+   }
+  }
+  d.ontoggle=()=>{if(d.open)fill()};
+  if(target?.id===row.id){fill();d.open=true}
+ }
+ $('output').textContent=total+' / '+rows.length;
+ if(target)$('.active')?.scrollIntoView({block:'center'});
+}
+function paint(){
+ document.documentElement.lang=en?'en':'zh-CN';
+ $('#lang').textContent=tr('English','中文');
+ $('h1').textContent=cards.length?tr('从这里开始看','Where to start'):tr('字幕证据库','Transcript explorer');
+ $('strong').textContent=rows.filter(r=>r.cues.length).length+tr(' 份可读　 /　',' readable　 /　')+rows.reduce((a,r)=>a+r.cues.length,0)+tr(' 段字幕　 /　',' cues　 /　')+cards.length+tr(' 条导读',' notes');
+ $('article').replaceChildren();
+ for(const c of cards){
+  const b=add($('article'),'button','');add(b,'small',c.id+' ↗ '+c.start);b.append(en?c.en:c.zh);
+  b.onclick=()=>{gaps=false;$('input').value='';paint();list(c)};
+ }
+ $('input').placeholder=tr('搜索字幕、文件名或编号','Search text, filename or ID');
+ $('input').setAttribute('aria-label',$('input').placeholder);
+ $('#gaps').textContent=gaps?tr('查看全部','Show all'):tr('缺稿与重复','Gaps & duplicates');
+ list();
+}
+$('#lang').onclick=()=>{en=!en;paint()};
+$('#gaps').onclick=()=>{gaps=!gaps;paint()};
+$('input').oninput=()=>list();paint();
+</script></html>
