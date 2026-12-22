@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env*
+private/
+runs/
+evidence.jsonl
+index.json
+overview.md

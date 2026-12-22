@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>创作者研究室</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#1b302d;font:16px/1.65 system-ui,sans-serif;--ink:#273455;--mint:#daf7bd}header{background:var(--ink);color:white;padding:30px max(5%,(100% - 1100px)/2)}main{width:90%;max-width:1100px;margin:24px auto}h1{font-size:clamp(26px,4vw,40px);margin:18px 0 5px;line-height:1.25}h2{font-size:21px;margin:6px 0 14px}p{margin:8px 0}header small{color:var(--mint);letter-spacing:2px}small,.muted{color:#52635e;font-size:14px}.row,.cards{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.cards{align-items:stretch}.cards>*{flex:1 1 270px;min-width:0}section,article{padding:20px;border-radius:15px;border:1px solid #dce1da;background:#fff;margin-bottom:16px}article{position:relative}button,input,select,textarea{border:1px solid #c6d2cb;background:white;color:inherit;font:inherit;border-radius:8px;padding:8px 11px;min-width:0;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:var(--ink)}button.primary,button.active{background:var(--ink);color:white}button:disabled{opacity:.55;cursor:default}label{font-size:14px;display:block}textarea,label input,label select{width:100%;display:block;margin:5px 0 10px;font-size:16px}textarea{min-height:86px;resize:vertical}.hero{font-size:29px;font-weight:700;display:block;margin:5px 0}.good{color:#126b54}.bad{color:#ab4132}.tag{display:inline-block;background:#eef2e9;color:var(--ink);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:600}.notice{background:#e6eedc;padding:14px 18px;border-radius:12px;margin:12px 0}footer{margin:24px 0;font-size:13px;color:#51605a}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d89645}strong{color:var(--ink)}.line{padding:13px 0;border-bottom:1px solid #e1e5df;overflow-wrap:anywhere}#hits{max-height:450px;overflow:auto}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}input[type=checkbox]{width:18px;height:18px;vertical-align:middle;display:inline} @media(max-width:650px){section,article{padding:14px}.row>*{max-width:100%}header{padding:24px 5%}.cards{gap:0}}
+</style><script>
+const $=x=>document.getElementById(x), save=(file,body)=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}));a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)},esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+</script>
+<header><small>CREATORLENS　 /　 01　·　离线原型</small><h1>一个观点，在哪几集成立？</h1>先找证据和反例，再把有效的表达方法写成自己的创作步骤。</header><main>
+<section><h2>01　选择一批作品</h2><div class="row"><input type="file" multiple accept=".md,.srt,.vtt" id="files"><button id="demo">恢复虚构示例</button></div>
+<p class="muted">只用有权处理的文本。每次选择一批文件会替换当前研究，请先导出。支持 UTF-8 的 SRT、VTT 和以 **00:10–00:30** 开头的单行 Markdown。无时码的段落不导入。不上传、不调用模型。</p>
+<div class="notice" id="stats" role="status"></div>
+<details><summary>查看每集段落及跳过记录</summary><div id="log"></div></details></section>
+<section><h2>02　带着问题跨集查找</h2>
+<label>研究问题<input id="question" value="先展示结果，在哪些题材里有效？"></label>
+<div class="row"><input id="query" placeholder="搜关键词，空格表示同时包含" style="flex:1"><select id="source" aria-label="限定作品"></select></div>
+<div id="info" class="muted"></div><div id="hits"></div><div class="row"><button id="back">上一页</button><span id="page"></span><button id="next">下一页</button></div></section>
+<section><h2>03　核对说话人和例外</h2><p class="muted">同一集的多个片段只能算一份作品。跨集剪辑仍需人工查重。说话人与证据方向由你确认。</p><div id="evidence"></div><p id="coverage" class="notice"></p>
+<label>我的判断与适用边界<textarea id="finding" placeholder="哪些是原话、哪些是我的解释？哪些情况要换方法？"></textarea></label>
+<button class="primary" id="note">导出私人研究笔记 · MD</button></section>
+<section><h2>04　提炼可复用的创作方法</h2><p>用你自己的语言填写。方法草稿不自动带出原文、文件名和人物信息。至少选择两份不同作品的证据，再写一条反例或限制。</p>
+<label>方法名称<input id="name" placeholder="例如 先展示结果，再解释条件"></label>
+<label>适用任务<input id="task" placeholder="什么题材，给谁看？"></label>
+<label>操作步骤，每行一步<textarea id="steps" placeholder="先展示一个可核对的变化&#10;解释原始条件和失败尝试&#10;给读者一个可执行的验证动作"></textarea></label>
+<label>例外或禁用条件<input id="exception" placeholder="例如，涉及安全的演示须先交代前提"></label>
+<label>迁移测试<input id="test" placeholder="换一个新题材，如何判断这套方法有效？"></label>
+<button class="primary" id="method">导出方法草稿 · MD</button><p class="muted" id="hint"></p></section>
+<footer>刷新会清空内容。研究笔记会包含勾选的原文，请自行保管。方法草稿尚未安装为技能。</footer></main>
+<script>
+let clips=[],chosen=new Map(),page=0,found=[],sample=true
+const examples=[['示例一 · 烘焙','00:05','主持人说，我这次先给大家看出炉后的切面，再解释为什么要改变醒发时间。'],['示例一 · 烘焙','01:15','嘉宾说，温度一变，同样的时间也未必能得到相同结果。'],['示例二 · 摄影','00:13','主持人说，先给大家看两张成片的差别，再回到现场解释光线是怎么布置的。'],['示例三 · 工具','00:08','主持人说，今天先说明防护和操作条件，再展示使用结果。']]
+function parse(text){
+ let blocks=text.replace(/^\uFEFF/,'').replace(/\r/g,'').split('\n'),res=[]
+ for(let i=0;i<blocks.length;i++){
+ let l=blocks[i].trim(),m=l.match(/^(?:[-*]\s+)?(?:\*\*|\[)?((?:\d+:)?\d{1,2}:\d{2}(?:[.,]\d+)?)(?:\s*(?:–|—|-{1,2}>?|~)\s*((?:\d+:)?\d{1,2}:\d{2}(?:[.,]\d+)?))?(?:\*\*|\])?\s*(.*)$/)
+ if(!m)continue
+ let v=m[3];if(l.includes('-->')){v='';while(i+1<blocks.length&&blocks[i+1].trim()&&!blocks[i+1].includes('-->'))v+=' '+blocks[++i].trim()}
+ if(v.trim())res.push([m[1]+(m[2]?'–'+m[2]:''),v.trim()])
+ }return res
+}
+function clear(){chosen.clear();$('query').value='';for(let k of ['finding','name','task','steps','exception','test'])$(k).value=''}
+function ready(log){let files=[...new Set(clips.map(a=>a[0]))];$('source').innerHTML='<option value="">全部作品</option>'+files.map(x=>'<option>'+esc(x)+'</option>').join('');$('stats').textContent=(sample?'虚构演示':'本地资料')+'　'+files.length+' 份作品　·　'+clips.length+' 个时码段　·　跳过 '+log.length+' 份';let counts=new Map();for(let [f] of clips)counts.set(f,(counts.get(f)||0)+1);$('log').innerText=[...counts].map(([f,n])=>f+'　'+n+' 段').concat(log).join('\n');search();picked()}
+function demo(){clear();sample=true;clips=examples;$('question').value='先展示结果，在哪些题材里有效？';ready([])}
+function confirmSwitch(){return !(chosen.size||['finding','name','task','steps','exception','test'].some(k=>$(k).value))||confirm('当前研究将被替换。已经导出需要保留的笔记了吗？')}
+$('demo').onclick=()=>{if(confirmSwitch())demo()}
+$('files').onchange=async e=>{let files=[...e.target.files];e.target.value='';if(!files.length||!confirmSwitch())return
+ if(files.reduce((s,f)=>s+f.size,0)>25000000){alert('单批上限 25 MB，请分批导入。');return}
+ let log=[],next=[],seen=new Set(),names=new Set();$('files').disabled=$('demo').disabled=true
+ try{for(let f of files){try{let z=parse(await f.text()),key=JSON.stringify(z)
+ if(!z.length){log.push(f.name+' · 未识别时码正文');continue}
+ if(seen.has(key)){log.push(f.name+' · 时码和正文完全重复');continue}
+ seen.add(key);let title=f.name,n=2;while(names.has(title))title=f.name+' ('+(n++)+')';names.add(title);for(let a of z)next.push([title,...a])
+ }catch{log.push(f.name+' · 读取失败')}}
+ if(!next.length){$('stats').innerText='未替换资料。'+log.join(' / ');return}
+ clear();sample=false;clips=next;$('question').value='';ready(log)}finally{$('files').disabled=$('demo').disabled=false}}
+function search(){page=0;let terms=$('query').value.trim().toLowerCase().split(/\s+/);found=clips.map((a,i)=>i).filter(i=>(!$('source').value||clips[i][0]===$('source').value)&&terms.every(w=>clips[i][2].toLowerCase().includes(w)));show()}
+function show(){$('hits').innerHTML=found.slice(page*20,page*20+20).map(i=>{let [f,t,s]=clips[i];return '<div class="line"><label><input type="checkbox" data-i="'+i+'" '+(chosen.has(i)?'checked':'')+'> <strong>'+esc(f)+'</strong>　'+esc(t)+'</label>'+esc(s)+'</div>'}).join('');$('hits').scrollTop=0;$('info').textContent='匹配 '+new Set(found.map(i=>clips[i][0])).size+' 份作品 / '+found.length+' 段。勾选加入笔记。';$('back').disabled=!page;$('next').disabled=(page+1)*20>=found.length;$('page').textContent=(page+1)+' / '+Math.max(1,Math.ceil(found.length/20))}
+$('back').onclick=()=>{page--;show()};$('next').onclick=()=>{page++;show()};$('query').oninput=$('source').onchange=search
+$('hits').onchange=e=>{let i=+e.target.dataset.i;if(e.target.checked)chosen.set(i,['待核实','未分类']);else chosen.delete(i);picked()}
+const roles=['待核实','主持人','嘉宾','旁白','其他'],types=['未分类','支持','反例','补充条件']
+function picked(){$('evidence').innerHTML=[...chosen].map(([i,v])=>'<div class="line">'+esc(clips[i].join('　'))+'<div class="row">'+[roles,types].map((options,k)=>'<select aria-label="'+(k?'证据方向':'说话人')+'" data-i="'+i+'" data-k="'+k+'">'+options.map(o=>'<option '+(o===v[k]?'selected':'')+'>'+o+'</option>').join('')+'</select>').join('')+'<button data-i="'+i+'">移除</button></div></div>').join('');check()}
+$('evidence').onchange=e=>{let d=e.target.dataset;chosen.get(+d.i)[+d.k]=e.target.value;check()};$('evidence').onclick=e=>{if(e.target.tagName==='BUTTON'){chosen.delete(+e.target.dataset.i);picked();show()}}
+let fields=['name','task','steps','exception','test']
+function check(){let n=new Set([...chosen.keys()].map(i=>clips[i][0])).size,un=[...chosen.values()].filter(a=>a[0]===roles[0]||a[1]===types[0]).length;$('coverage').textContent=n+' 份作品 / '+chosen.size+' 段证据 / '+un+' 段待标注';$('note').disabled=!chosen.size;$('hint').textContent=n<2?'还需选择至少两份不同作品。':un?'请先确认说话人和证据方向。':fields.some(k=>!$(k).value.trim())?'请填写全部方法字段。':'导出前请确认没有照搬原句或冒充他人。';$('method').disabled=n<2||!!un||fields.some(k=>!$(k).value.trim())}
+fields.forEach(k=>$(k).oninput=check)
+$('note').onclick=()=>save('私人研究笔记.md',['# '+($('question').value||'待明确问题'),sample?'虚构演示素材':'私人素材 · 未核对声画',$('coverage').textContent,...[...chosen].map(([i,v])=>'## '+esc(clips[i][0])+' · '+clips[i][1]+' · '+v.join(' / ')+'\n\n> '+esc(clips[i][2]).replace(/([\[\]()!])/g,'\\$1')),'## 我的解释与边界',$('finding').value||'待补充'].join('\n\n'))
+$('method').onclick=()=>save('创作方法草稿.md',['# '+$('name').value,'草稿 · '+(sample?'虚构样例练习':'个人研究归纳')+' · 尚未通过迁移测试','## 适用任务',$('task').value,'## 步骤',$('steps').value.trim().split('\n').filter(x=>x.trim()).map((x,i)=>(i+1)+'. '+x).join('\n'),'## 例外',$('exception').value,'## 换题测试',$('test').value,'独立创作，保留事实依据，不代替他人发言。'].join('\n\n'))
+demo()
+</script></html>

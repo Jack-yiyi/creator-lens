@@ -1,0 +1,4 @@
+interface:
+  display_name: "创作者研究室"
+  short_description: "跨作品分析创作者的主题与表达，提取可回查的学习路径和反例"
+  default_prompt: "用 $creator-lens 分析这个创作者的全部可用作品，先说明覆盖率。"
