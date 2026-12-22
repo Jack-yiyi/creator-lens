@@ -1,14 +1,18 @@
 # CreatorLens
 
-[中文](README.md)　/　**English**　　·　　[Download ZIP](https://github.com/Jack-yiyi/creator-lens/archive/refs/heads/main.zip)　　·　　[Install the skill](#install-the-skill)　　·　　[Example notes](examples/notes.json)
+[**Try the live demo ↗**](https://jack-yiyi.github.io/creator-lens/#en)　　·　　[中文](README.md)　/　**English**　　·　　[Download ZIP](https://github.com/Jack-yiyi/creator-lens/archive/refs/heads/main.zip)　　·　　[Install the skill](#install-the-skill)　　·　　[Example notes](examples/notes.json)
 
 **Hundreds of videos. Which three should you watch first?** Ask your AI assistant to build a reading guide from timed transcripts. Click a recommendation to check the exact passage.
 
 `AI agent skill`　`Python 3.9+`　`Local files first`　`Early preview`
 
-![A reading guide with three recommendations linked to their source passages](docs/en.png)
+[![A reading guide with three recommendations linked to their source passages](docs/en.png)](https://jack-yiyi.github.io/creator-lens/#en)
 
 ## Try the result first
+
+[Open the interactive demo](https://jack-yiyi.github.io/creator-lens/#en). Click any reading note to see its source. No login or installation required.
+
+**Offline option**
 
 [Download and unzip the repository](https://github.com/Jack-yiyi/creator-lens/archive/refs/heads/main.zip). Open **examples/demo.html** in a browser and click **English**. Click Photography to jump to 00:13, then Gaps & duplicates to find a title with no transcript. The sample uses fictional Chinese transcripts with prewritten bilingual notes. Switching languages preserves the original evidence. No account or API key required.
 
@@ -27,6 +31,23 @@ private folder outside the repository. Link both files.
 Expect four files, three readable works, six cues and one gap. Click a recommendation to verify the evidence. The assistant supplies the analysis and may use paid model credits. The scripts only prepare and render data.
 
 ## Install the skill
+
+### One command for Codex
+
+In a trusted project, with Node.js, npm and Git available, run the following command. Review the skill first. The installer downloads third-party code and `-y` accepts its defaults. Use a fresh folder if you have an existing local customization.
+
+```sh
+npx --yes skills add Jack-yiyi/creator-lens --skill creator-lens -a codex -y
+```
+
+Tested with Node 22 on macOS. This installs into **the current project** under `.agents/skills/creator-lens`. Open that project in Codex. Supply your own timed transcripts and Python 3.9+. The sample folder is only included in the full ZIP.
+
+```text
+$creator-lens Inspect my local transcript folder "<path>". Work offline.
+Start with three files, cite exact timestamps and build report.html in English.
+```
+
+### Alternative · manual installation for all projects
 
 Run one block from the repository root. Both stop if the destination already exists. See [Codex skills](https://developers.openai.com/codex/skills/).
 

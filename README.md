@@ -1,14 +1,18 @@
 # CreatorLens · 创作者研究室
 
-**中文**　/　[English](README_EN.md)　　·　　[试用包 ↓](https://github.com/Jack-yiyi/creator-lens/archive/refs/heads/main.zip)　　·　　[安装技能](#安装技能)　　·　　[研究实例](examples/interview-study.md)
+[**在线体验 ↗**](https://jack-yiyi.github.io/creator-lens/#zh)　　·　　**中文**　/　[English](README_EN.md)　　·　　[试用包 ↓](https://github.com/Jack-yiyi/creator-lens/archive/refs/heads/main.zip)　　·　　[安装技能](#安装技能)　　·　　[研究实例](examples/interview-study.md)
 
 **一个博主有几百条视频，先看哪三条？** 把带时间码的字幕交给 AI 助手，得到一份有观看顺序、推荐理由和原文定位的导读。
 
 `AI Agent Skill`　`Python 3.9+`　`本地文件优先`　`早期预览`
 
-![真实示例界面，点击导读卡可以定位原话](docs/zh.png)
+[![真实示例界面，点击导读卡可以定位原话](docs/zh.png)](https://jack-yiyi.github.io/creator-lens/#zh)
 
 ## 先看效果
+
+[打开在线演示](https://jack-yiyi.github.io/creator-lens/#zh)，点导读卡回查对应原话。无需登录、安装或提供自己的文件。
+
+**离线体验**
 
 [下载并解压项目](https://github.com/Jack-yiyi/creator-lens/archive/refs/heads/main.zip)，双击 **examples/demo.html**。点摄影卡片跳到第 13 秒，切换 English，再点“缺稿与重复”查看只有标题的作品。无需安装、联网或 API Key。示例使用虚构字幕和预写导读，原字幕保持中文。
 
@@ -28,6 +32,23 @@
 **成功标志**　4 份文件中有 3 份可读、6 段字幕、1 份缺稿。点击推荐应跳到原文。AI 的用词可以不同。脚本负责整理与渲染，阅读和归纳由你的 AI 助手完成，可能消耗模型额度。
 
 ## 安装技能
+
+### 一条命令安装到当前 Codex 项目
+
+先查看[技能内容](skills/creator-lens/SKILL.md)，在可信项目根目录执行。需要 Node.js、npm 和 Git。命令会下载第三方安装器，`-y` 自动接受默认项。已有同名自定义技能时请先换空目录测试。
+
+```sh
+npx --yes skills add Jack-yiyi/creator-lens --skill creator-lens -a codex -y
+```
+
+已在 macOS、Node 22 上验证。安装位置是**当前项目**下的 `.agents/skills/creator-lens`。用 Codex 打开这个项目，在新聊天中发送下面的指令。运行还需 Python 3.9+ 和本地字幕，完整 ZIP 才包含示例文件夹。
+
+```text
+$creator-lens 请离线检查我的字幕目录「替换为路径」。
+先选三份，给出带时码的推荐，并生成中文 report.html。
+```
+
+### 另一种方式 · 手动安装到所有项目
 
 想在其他项目中使用，在解压后的仓库根目录执行以下命令。只复制技能目录，目标存在时停止。参考 [Codex 技能说明](https://developers.openai.com/codex/skills/)。
 
